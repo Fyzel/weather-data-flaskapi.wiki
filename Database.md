@@ -30,6 +30,12 @@ GRANT CREATE TEMPORARY TABLES ON Weather.* TO 'weather-flaskapi-user'@'%';
 FLUSH PRIVILEGES;
 ```
 
+Confirm the permissions for the user.
+
+```sql
+SHOW GRANTS FOR 'weather-flaskapi-user'@'%';
+```
+
 ## Database Content
 Create the database tables to record the humidity, pressure, and temperature values. Create a web service user table.
 
@@ -168,4 +174,11 @@ CREATE TABLE Weather.user
   last_login_date DATETIME NULL
 ) ENGINE=Aria DEFAULT CHARSET=utf8;
 CREATE INDEX user_username_IDX ON Weather.user (username);
+```
+
+Confirm the creation of the tables and views.
+
+```sql
+USE Weather;
+SHOW TABLES;
 ```
